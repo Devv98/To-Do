@@ -1,5 +1,6 @@
 import React from "react";
 import { useRef } from "react";
+import { useEffect } from "react";
 import { useState } from "react";
 import todo_icon from "../assets/todo_icon.png";
 import "./Todo.css";
@@ -15,7 +16,7 @@ const Todo = () => {
       return null;
     }
     const newTodo = {
-      id: Date.new,
+      id: new Date().toISOString(),
       text: inputText,
       isCompleted: false,
     };
@@ -25,9 +26,23 @@ const Todo = () => {
 
   const deleteTodo = (id) =>{
       setTodoList((prev) =>{
-          return prev.filter((todos) => todos.id !== id)
+        console.log(id)
+          return prev.filter((todos) => todos.id !== id)                         
       })
   }
+
+  const toggle = (id) =>{
+    setTodoList((prev) =>{
+      return prev.map((todos) =>{
+        if(todos.id === id){
+          return {...todos, isCompleted : !todos.isCompleted}
+        }
+        return todos;
+      })
+    })
+  }
+
+  useEffect(()=>{console.log(todoList)},[todoList])
 
   return (
     <div className="container">
@@ -48,6 +63,7 @@ const Todo = () => {
               text={item.text}
               isCompleted={item.isCompleted}
               deleteTodo = {deleteTodo}
+              toggle ={toggle}
             />
           );
         })}
